@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0.99元心理测试</title>
+<style>
+body { font-family: sans-serif; padding: 20px; background: #f0f2f5; }
+.box { background: #fff; padding: 20px; border-radius: 10px; max-width: 400px; margin: 0 auto; }
+h1 { font-size: 20px; text-align: center; color: #ff5c8a; }
+.q { margin-bottom: 15px; font-size: 15px; font-weight: bold; }
+label { display: block; margin: 8px 0; font-weight: normal; font-size: 14px;}
+button { width: 100%; padding: 12px; background: #ff5c8a; color: #fff; border: none; border-radius: 8px; font-size: 16px; margin-top: 10px; cursor: pointer;}
+#result { display: none; text-align: center; margin-top: 20px; font-size: 15px; color: #333; line-height: 1.6;}
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="quiz">
+    <h1>0.99元心理测试</h1>
+    <div class="q">1. 朋友请你喝奶茶，你第一反应？<br>
+      <label><input type="radio" name="q1"> 他是不是有事求我</label>
+      <label><input type="radio" name="q1"> 先喝为敬</label>
+    </div>
+    <div class="q">2. 群里发红包，你通常？<br>
+      <label><input type="radio" name="q2"> 秒点，抢到0.01</label>
+      <label><input type="radio" name="q2"> 先观察，最后捡漏</label>
+    </div>
+    <div class="q">3. 别人夸你可爱，你会？<br>
+      <label><input type="radio" name="q3"> 表面淡定，内心狂喜</label>
+      <label><input type="radio" name="q3"> 警觉：他是不是想借钱</label>
+    </div>
+    <button onclick="pay()">支付 0.99 元查看结果</button>
+    <p style="text-align:center; font-size:12px; color:#999;">⚠️ 本页面为整蛊娱乐，不会真实扣款</p>
+  </div>
+  <div id="result">
+    <h2 style="color:#ff5c8a;">结果：整蛊天选之子 🤡</h2>
+    <p>你不仅没发现是整蛊，还认真做完了题目。这个页面没有扣你0.99，但你的面子可能扣了一点。</p>
+    <button onclick="location.reload()">再测一次</button>
+  </div>
+</div>
+<script>
+function pay() {
+  if(!document.querySelector('input[name="q1"]:checked') || !document.querySelector('input[name="q2"]:checked') || !document.querySelector('input[name="q3"]:checked')) {
+    alert('先把题做完嘛！'); return;
+  }
+  if(confirm('【模拟微信支付】\n请确认支付 0.99 元？\n(放心，点了也不会真扣钱)')) {
+    document.getElementById('quiz').style.display = 'none';
+    document.getElementById('result').style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>
